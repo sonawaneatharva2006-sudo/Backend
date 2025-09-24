@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Krishi Bazaar - Market Price Tracker (India)</title>
+    <meta name="description" content="Market price tracker for Indian farmers: crop mandi prices and farming tools/equipment costs with filters and charts. Works offline.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0f766e">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🌾</span>
+          <div>
+            <h1>Krishi Bazaar</h1>
+            <p class="tagline">Market Price Tracker for India (Crops & Tools)</p>
+          </div>
+        </div>
+        <div id="offlineBadge" class="badge badge-offline" hidden>Offline</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="notice">
+        <p><strong>Note:</strong> Prices are indicative sample data for demo. Always verify with your local mandi or dealer.</p>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Data tabs">
+        <button id="tabCrops" class="tab active" role="tab" aria-selected="true" aria-controls="panelCrops">Crops</button>
+        <button id="tabTools" class="tab" role="tab" aria-selected="false" aria-controls="panelTools">Tools & Equipment</button>
+      </nav>
+
+      <section id="panelCrops" class="panel active" role="tabpanel" aria-labelledby="tabCrops">
+        <div class="filters">
+          <div class="filter-group">
+            <label for="filterCrop">Crop</label>
+            <select id="filterCrop"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filterState">State</label>
+            <select id="filterState"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filterMarket">Market</label>
+            <select id="filterMarket"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filterVariety">Variety</label>
+            <select id="filterVariety"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filterStart">From</label>
+            <input type="date" id="filterStart">
+          </div>
+          <div class="filter-group">
+            <label for="filterEnd">To</label>
+            <input type="date" id="filterEnd">
+          </div>
+          <div class="filter-group grow">
+            <label for="searchCrops">Search</label>
+            <input type="search" id="searchCrops" placeholder="Search crop, market, district...">
+          </div>
+          <div class="filter-group">
+            <label for="sortCrops">Sort</label>
+            <select id="sortCrops">
+              <option value="date:desc">Date ↓</option>
+              <option value="date:asc">Date ↑</option>
+              <option value="price:desc">Price ↓</option>
+              <option value="price:asc">Price ↑</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="btnResetCrops" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tableCrops" class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Crop</th>
+                <th>Variety</th>
+                <th>State</th>
+                <th>District</th>
+                <th>Market</th>
+                <th>Min</th>
+                <th>Modal</th>
+                <th>Max</th>
+                <th>Unit</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="chart-wrap">
+          <h3>Price Trend</h3>
+          <canvas id="cropChart" height="120"></canvas>
+          <p class="chart-hint">Trend shows average modal price over time for current filters.</p>
+        </div>
+      </section>
+
+      <section id="panelTools" class="panel" role="tabpanel" aria-labelledby="tabTools" hidden>
+        <div class="filters">
+          <div class="filter-group">
+            <label for="filterToolCategory">Category</label>
+            <select id="filterToolCategory"></select>
+          </div>
+          <div class="filter-group grow">
+            <label for="searchTools">Search</label>
+            <input type="search" id="searchTools" placeholder="Search tool, brand, model...">
+          </div>
+          <div class="filter-group">
+            <label for="sortTools">Sort</label>
+            <select id="sortTools">
+              <option value="price:asc">Price ↑</option>
+              <option value="price:desc">Price ↓</option>
+              <option value="date:desc">Updated ↓</option>
+              <option value="date:asc">Updated ↑</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="btnResetTools" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tableTools" class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Tool</th>
+                <th>Brand/Model</th>
+                <th>Price (₹)</th>
+                <th>Unit</th>
+                <th>Updated</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Krishi Bazaar · Built for Indian farmers · <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer">Agmarknet</a> reference</p>
+      </div>
+    </footer>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-8bhlU9gUgdM+iG5Vl7SAgPuQEIEbrz6y6aAkpn2JOxQa3lNe5aw+i0t8u8S3K/Kx" crossorigin="anonymous"></script>
+    <script src="/assets/js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/service-worker.js');
+        });
+      }
+    </script>
+  </body>
+</html>
+

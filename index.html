@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Market - Crop & Tools Price Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>Kisan Market</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#crops" class="nav-link">Crop Prices</a></li>
+                    <li><a href="#tools" class="nav-link">Tools Prices</a></li>
+                    <li><a href="#market-trends" class="nav-link">Market Trends</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>India's Premier Agricultural Market Price Tracker</h1>
+            <p>Get real-time crop prices and farming tools costs across India. Make informed decisions for better farming profits.</p>
+            <div class="location-selector">
+                <i class="fas fa-map-marker-alt"></i>
+                <select id="stateSelector">
+                    <option value="">Select Your State</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="haryana">Haryana</option>
+                    <option value="uttar-pradesh">Uttar Pradesh</option>
+                    <option value="madhya-pradesh">Madhya Pradesh</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="tamil-nadu">Tamil Nadu</option>
+                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                    <option value="west-bengal">West Bengal</option>
+                    <option value="gujarat">Gujarat</option>
+                </select>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-tractor"></i>
+        </div>
+    </section>
+
+    <!-- Market Summary -->
+    <section class="market-summary">
+        <div class="container">
+            <h2>Today's Market Summary</h2>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Market Trend</h3>
+                    <p class="trend-up">+2.5% ↗</p>
+                    <small>Overall crop prices</small>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-wheat-awn"></i>
+                    <h3>Top Crop</h3>
+                    <p>Wheat</p>
+                    <small>₹2,250/quintal</small>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Popular Tool</h3>
+                    <p>Tractor</p>
+                    <small>₹8,50,000 avg</small>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-calendar"></i>
+                    <h3>Last Updated</h3>
+                    <p id="lastUpdated">Today</p>
+                    <small>Real-time data</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Prices Section -->
+    <section id="crops" class="crops-section">
+        <div class="container">
+            <h2>Crop Prices</h2>
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="cropSearch" placeholder="Search crops...">
+                </div>
+                <select id="cropCategory">
+                    <option value="">All Categories</option>
+                    <option value="cereals">Cereals</option>
+                    <option value="pulses">Pulses</option>
+                    <option value="oilseeds">Oilseeds</option>
+                    <option value="cash-crops">Cash Crops</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="fruits">Fruits</option>
+                </select>
+            </div>
+            <div class="crops-grid" id="cropsGrid">
+                <!-- Crop cards will be dynamically generated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Prices Section -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <h2>Farming Tools & Equipment Prices</h2>
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="toolSearch" placeholder="Search tools...">
+                </div>
+                <select id="toolCategory">
+                    <option value="">All Categories</option>
+                    <option value="machinery">Heavy Machinery</option>
+                    <option value="hand-tools">Hand Tools</option>
+                    <option value="irrigation">Irrigation Equipment</option>
+                    <option value="harvesting">Harvesting Tools</option>
+                    <option value="processing">Processing Equipment</option>
+                </select>
+            </div>
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tool cards will be dynamically generated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Trends Section -->
+    <section id="market-trends" class="trends-section">
+        <div class="container">
+            <h2>Market Trends & Analysis</h2>
+            <div class="trends-content">
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="trend-insights">
+                    <h3>Key Insights</h3>
+                    <ul>
+                        <li><i class="fas fa-arrow-up"></i> Wheat prices increased by 5% this month</li>
+                        <li><i class="fas fa-arrow-down"></i> Rice prices dropped by 2% due to good harvest</li>
+                        <li><i class="fas fa-chart-line"></i> Cotton showing strong upward trend</li>
+                        <li><i class="fas fa-info-circle"></i> Monsoon predictions affecting pulse prices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contact & Support</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><i class="fas fa-phone"></i> Helpline: 1800-XXX-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> Email: support@kisanmarket.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Address: Agricultural Market Board, New Delhi</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kisan Market</h3>
+                    <p>Empowering Indian farmers with real-time market information and price transparency.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#crops">Crop Prices</a></li>
+                        <li><a href="#tools">Tool Prices</a></li>
+                        <li><a href="#market-trends">Market Trends</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Kisan Market. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

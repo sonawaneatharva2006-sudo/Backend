@@ -1,0 +1,13 @@
+[
+  {"category":"Tractor","name":"Tractor 35 HP","brandModel":"Mahindra 275 DI TU","price":565000,"unit":"ex-showroom","updated":"2025-09-01","notes":"Popular 35 HP segment"},
+  {"category":"Tractor","name":"Tractor 45 HP","brandModel":"Swaraj 744 FE","price":730000,"unit":"ex-showroom","updated":"2025-08-25","notes":"Fuel efficient"},
+  {"category":"Irrigation","name":"Drip Kit (1 Acre)","brandModel":"Jain Irrigation Basic","price":38000,"unit":"per kit","updated":"2025-09-05","notes":"Includes laterals & emitters"},
+  {"category":"Irrigation","name":"Submersible Pump 5 HP","brandModel":"Kirloskar KS5","price":28000,"unit":"per unit","updated":"2025-09-08","notes":"Borewell compatible"},
+  {"category":"Implements","name":"Rotavator 5 ft","brandModel":"Shaktiman Regular Plus","price":110000,"unit":"per unit","updated":"2025-09-02","notes":"For 35-45 HP"},
+  {"category":"Implements","name":"MB Plough 2 Furrow","brandModel":"Fieldking FKMBP-2","price":42000,"unit":"per unit","updated":"2025-08-22","notes":"Heavy duty"},
+  {"category":"Protection","name":"Power Sprayer 16L","brandModel":"KisanKraft KK-P768","price":5200,"unit":"per unit","updated":"2025-09-03","notes":"2-stroke engine"},
+  {"category":"Protection","name":"Hand Sprayer 16L","brandModel":"Neptune BS-16","price":1800,"unit":"per unit","updated":"2025-08-28","notes":"Manual knapsack"},
+  {"category":"Storage","name":"HDPE Tarpaulin 18x24 ft","brandModel":"Standard 120 GSM","price":2600,"unit":"per sheet","updated":"2025-09-06","notes":"UV stabilized"},
+  {"category":"Storage","name":"Grain Moisture Meter","brandModel":"Agricom GM-102","price":3500,"unit":"per unit","updated":"2025-09-09","notes":"Digital display"}
+]
+
